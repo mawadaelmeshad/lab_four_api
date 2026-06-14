@@ -1,0 +1,32 @@
+# Postman API Collection Export
+# 
+# Instructions:
+# 1. Open Postman and test all CRUD endpoints for Users and Posts (see below)
+# 2. Export the collection as JSON from Postman
+# 3. Paste the exported JSON content here, replacing this placeholder text
+#
+# Endpoints to test:
+#
+# USERS:
+#   GET    /users           - List all users
+#   POST   /users           - Create a new user
+#   GET    /users/:id       - Get a specific user
+#   PATCH  /users/:id       - Update a user
+#   DELETE /users/:id       - Delete a user
+#
+# POSTS:
+#   GET    /posts           - List all posts
+#   POST   /posts           - Create a new post
+#   GET    /posts/:id       - Get a specific post
+#   PATCH  /posts/:id       - Update a post
+#   DELETE /posts/:id       - Delete a post
+#
+# Sample request bodies:
+#
+# POST /users
+# { "user": { "name": "Alice", "email": "alice@example.com" } }
+#
+# POST /posts
+# { "post": { "title": "Hello World", "content": "First post!", "user_id": 1 } }
+#
+# --- PASTE POSTMAN JSON EXPORT BELOW THIS LINE ---
