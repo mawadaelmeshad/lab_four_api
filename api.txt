@@ -1,32 +1,230 @@
-# Postman API Collection Export
-# 
-# Instructions:
-# 1. Open Postman and test all CRUD endpoints for Users and Posts (see below)
-# 2. Export the collection as JSON from Postman
-# 3. Paste the exported JSON content here, replacing this placeholder text
-#
-# Endpoints to test:
-#
-# USERS:
-#   GET    /users           - List all users
-#   POST   /users           - Create a new user
-#   GET    /users/:id       - Get a specific user
-#   PATCH  /users/:id       - Update a user
-#   DELETE /users/:id       - Delete a user
-#
-# POSTS:
-#   GET    /posts           - List all posts
-#   POST   /posts           - Create a new post
-#   GET    /posts/:id       - Get a specific post
-#   PATCH  /posts/:id       - Update a post
-#   DELETE /posts/:id       - Delete a post
-#
-# Sample request bodies:
-#
-# POST /users
-# { "user": { "name": "Alice", "email": "alice@example.com" } }
-#
-# POST /posts
-# { "post": { "title": "Hello World", "content": "First post!", "user_id": 1 } }
-#
-# --- PASTE POSTMAN JSON EXPORT BELOW THIS LINE ---
+{
+  "info": {
+    "_postman_id": "lab-four-api-collection",
+    "name": "lab_four_api",
+    "description": "API collection for Lab 4B - Rails API mode with User 1:M Post relationship. Covers all CRUD operations for Users and Posts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["users"]
+            },
+            "description": "Returns a list of all users."
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["users", "1"]
+            },
+            "description": "Returns a single user by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"name\": \"Alice Creator\",\n    \"email\": \"alice@example.com\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:3001/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["users"]
+            },
+            "description": "Creates a new user with name and email."
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"name\": \"Alice Updated\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:3001/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["users", "1"]
+            },
+            "description": "Updates an existing user by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["users", "1"]
+            },
+            "description": "Deletes a user by ID. Also deletes all associated posts (dependent: destroy)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Get All Posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/posts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["posts"]
+            },
+            "description": "Returns a list of all posts."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Post by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/posts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["posts", "1"]
+            },
+            "description": "Returns a single post by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post\": {\n    \"title\": \"Hello World\",\n    \"content\": \"My first post!\",\n    \"user_id\": 1\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:3001/posts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["posts"]
+            },
+            "description": "Creates a new post. user_id is required (One-to-Many: Post belongs_to User)."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post\": {\n    \"title\": \"Hello World Updated\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://localhost:3001/posts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["posts", "1"]
+            },
+            "description": "Updates an existing post by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/posts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["posts", "1"]
+            },
+            "description": "Deletes a post by ID."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001"
+    }
+  ]
+}
